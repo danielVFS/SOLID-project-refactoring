@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: solid-project-test
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  test:
+    database:
+      replace: none

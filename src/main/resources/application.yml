@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: solid-project
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:solid_project}
+    username: ${POSTGRES_USER:solid}
+    password: ${POSTGRES_PASSWORD:solid}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
