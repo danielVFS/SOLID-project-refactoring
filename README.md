@@ -4,9 +4,9 @@ Projeto didatico para demonstrar a evolucao de uma API Spring Boot inicialmente 
 
 ## Etapa atual
 
-Este reposititorio esta na **Etapa 0: Bootstrap do projeto**.
+Este reposititorio esta na **Etapa 1: API sem SOLID**.
 
-Base tecnica criada:
+Base tecnica criada na etapa 0:
 
 - Spring Boot 4.1.0 com Java 17
 - Spring Web MVC
@@ -16,6 +16,12 @@ Base tecnica criada:
 - Docker Compose
 - JUnit, Mockito e Spring Boot Test
 - Testcontainers para teste de contexto com PostgreSQL real
+
+API criada na etapa 1:
+
+- `POST /orders`
+- `GET /orders/{id}`
+- Controller propositalmente acoplado, com validacao, regra de negocio, pagamento, persistencia e montagem de response no mesmo lugar
 
 ## Requisitos
 
@@ -42,6 +48,31 @@ Inicie a aplicacao:
 
 ```bash
 ./mvnw spring-boot:run
+```
+
+Crie um pedido:
+
+```bash
+curl -X POST http://localhost:8080/orders \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "customerName": "Ada Lovelace",
+    "customerEmail": "ada@example.com",
+    "paymentMethod": "PIX",
+    "items": [
+      {
+        "productName": "Curso SOLID",
+        "quantity": 2,
+        "unitPrice": 149.90
+      }
+    ]
+  }'
+```
+
+Consulte um pedido:
+
+```bash
+curl http://localhost:8080/orders/1
 ```
 
 Execute os testes:
